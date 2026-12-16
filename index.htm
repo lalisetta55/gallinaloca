@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capodanno alla Tenuta</title>
+  <style>
+    :root {
+      --gold: #efc56d;
+      --cream: #fff8e8;
+      --wine: #6d1832;
+      --dark: #09050c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      color: var(--cream);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background: #08050b;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 650px;
+      isolation: isolate;
+      background:
+        linear-gradient(180deg, rgba(8, 5, 12, .12) 0%, rgba(8, 5, 12, .05) 42%, rgba(8, 5, 12, .78) 100%),
+        url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=88") center 58% / cover no-repeat,
+        radial-gradient(circle at 50% 75%, #4d1a30 0, #17101c 42%, #09070d 100%);
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(9, 5, 12, .78), transparent 24%, transparent 76%, rgba(9, 5, 12, .78)),
+        radial-gradient(circle at 50% 100%, rgba(224, 181, 94, .22), transparent 38%);
+    }
+
+    .velvet {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 38%;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 4, 9, .74), transparent);
+    }
+
+    #fireworks {
+      position: absolute;
+      inset: 0 0 42% 0;
+      z-index: 2;
+      width: 100%;
+      height: 58%;
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 92px;
+      padding: 22px 5.5%;
+      border-bottom: 1px solid rgba(239, 197, 109, .28);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(13px, 1.15vw, 18px);
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .edition {
+      color: rgba(255, 248, 232, .75);
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 4;
+      height: calc(100% - 92px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2vh 24px 25vh;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: clamp(11px, .9vw, 14px);
+      letter-spacing: .36em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 8.3vw, 132px);
+      font-weight: 400;
+      line-height: .82;
+      letter-spacing: -.055em;
+      text-shadow: 0 10px 38px rgba(0, 0, 0, .72);
+    }
+
+    h1 em {
+      display: block;
+      margin-top: 13px;
+      color: var(--gold);
+      font-size: .42em;
+      line-height: 1;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .details {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 24px;
+      font-size: clamp(12px, 1.05vw, 16px);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .details .divider {
+      width: 5px;
+      height: 5px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .bottom-panel {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      bottom: 4.5%;
+      width: min(760px, calc(100% - 40px));
+      transform: translateX(-50%);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 15px 16px 15px 24px;
+      border: 1px solid rgba(239, 197, 109, .58);
+      background: rgba(14, 8, 15, .68);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .32);
+    }
+
+    .location {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .location strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(16px, 1.5vw, 22px);
+      font-weight: 400;
+    }
+
+    .location span {
+      color: rgba(255, 248, 232, .68);
+      font-size: 10px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      min-width: 170px;
+      height: 54px;
+      border: 0;
+      color: #1a1011;
+      background: var(--gold);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      background: #f7d58d;
+    }
+
+    .music-badge {
+      position: absolute;
+      z-index: 8;
+      right: 28px;
+      bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255, 248, 232, .72);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .bars {
+      display: flex;
+      align-items: end;
+      gap: 2px;
+      height: 16px;
+    }
+
+    .bars i {
+      width: 2px;
+      background: var(--gold);
+      animation: bounce .7s ease-in-out infinite alternate;
+    }
+
+    .bars i:nth-child(1) { height: 7px; }
+    .bars i:nth-child(2) { height: 15px; animation-delay: -.3s; }
+    .bars i:nth-child(3) { height: 10px; animation-delay: -.5s; }
+    .bars i:nth-child(4) { height: 13px; animation-delay: -.15s; }
+
+    @keyframes bounce {
+      from { transform: scaleY(.35); }
+      to { transform: scaleY(1); }
+    }
+
+    @media (max-width: 700px) {
+      .scene { min-height: 600px; }
+      .topbar { height: 76px; padding: 14px 20px; }
+      .edition { display: none; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { height: calc(100% - 76px); padding-bottom: 31vh; }
+      h1 { font-size: clamp(54px, 18vw, 88px); }
+      .details { gap: 10px; font-size: 10px; }
+      .bottom-panel {
+        bottom: 24px;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+        padding: 14px;
+      }
+      .location { align-items: center; }
+      .cta { width: 100%; height: 48px; }
+      .music-badge { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bars i { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="velvet"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">V</span>
+        <span>Tenuta Vista Valle</span>
+      </div>
+      <div class="edition">Poggibonsi · Toscana</div>
+    </header>
+
+    <section class="hero" aria-label="Capodanno alla Tenuta">
+      <p class="eyebrow">31 Dicembre · 2026</p>
+      <h1>Capodanno<em>New Year's Eve</em></h1>
+      <div class="details">
+        <span>Open Bar</span>
+        <span class="divider"></span>
+        <span>Reggaeton</span>
+        <span class="divider"></span>
+        <span>Commerciale</span>
+      </div>
+    </section>
+
+    <div class="bottom-panel">
+      <div class="location">
+        <strong>Poggibonsi · Siena</strong>
+        <span>Apertura porte ore 21:30</span>
+      </div>
+      <button class="cta" type="button">Prenota il tavolo</button>
+    </div>
+
+    <div class="music-badge" aria-label="Musica dal vivo">
+      <span class="bars"><i></i><i></i><i></i><i></i></span>
+      <span>Dance floor</span>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let rockets = [];
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = 0;
+    let height = 0;
+
+    const colors = ["#efc56d", "#ffffff", "#ff4f81", "#62d9ff", "#b58cff", "#ff9f43", "#65e6a5"];
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function launch() {
+      if (document.hidden) return;
+      const x = width * (.12 + Math.random() * .76);
+      const y = height * (.18 + Math.random() * .42);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      rockets.push({
+        x,
+        y,
+        targetY: y,
+        color,
+        type: Math.floor(Math.random() * 4),
+        life: 16 + Math.random() * 12
+      });
+      setTimeout(launch, 430 + Math.random() * 1050);
+    }
+
+    function explode(rocket) {
+      const count = 48 + Math.floor(Math.random() * 48);
+      for (let i = 0; i < count; i++) {
+        let angle = (Math.PI * 2 * i) / count + Math.random() * .08;
+        let speed = 1.4 + Math.random() * 4.2;
+
+        if (rocket.type === 1) speed = 2.1 + Math.abs(Math.sin(i * .9)) * 2.7;
+        if (rocket.type === 2) angle += Math.floor(i / 8) * .16;
+        if (rocket.type === 3) speed = 2.4 + (i % 12) * .12;
+
+        particles.push({
+          x: rocket.x,
+          y: rocket.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: .045 + Math.random() * .025,
+          drag: .985,
+          life: 58 + Math.random() * 38,
+          maxLife: 96,
+          color: rocket.type === 1
+            ? (Math.random() > .5 ? rocket.color : "#fff2ca")
+            : colors[Math.floor(Math.random() * colors.length)],
+          size: 1.2 + Math.random() * 1.8
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "lighter";
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rocket = rockets[i];
+        rocket.life--;
+        if (rocket.life <= 0) {
+          explode(rocket);
+          rockets.splice(i, 1);
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = rocket.color;
+          ctx.arc(rocket.x, rocket.y, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life--;
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        const alpha = Math.min(1, p.life / 28);
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = alpha * .28;
+        ctx.beginPath();
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 3.2, p.y - p.vy * 3.2);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    animate();
+    launch();
+
+    document.querySelector(".cta").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      button.textContent = "Richiesta inviata";
+      button.style.background = "#fff4ce";
+    });
+  </script>
+</body>
+</html>
