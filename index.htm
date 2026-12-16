@@ -35,7 +35,7 @@
       isolation: isolate;
       background:
         linear-gradient(180deg, rgba(8, 5, 12, .12) 0%, rgba(8, 5, 12, .05) 42%, rgba(8, 5, 12, .78) 100%),
-        url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=88") center 58% / cover no-repeat,
+        url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=88") center 58% / cover no-repeat,
         radial-gradient(circle at 50% 75%, #4d1a30 0, #17101c 42%, #09070d 100%);
     }
 
@@ -56,6 +56,78 @@
       z-index: 0;
       pointer-events: none;
       background: linear-gradient(180deg, rgba(7, 4, 9, .74), transparent);
+    }
+
+    .dance-floor {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      bottom: 13%;
+      width: min(820px, 76%);
+      height: 24%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .72));
+    }
+
+    .dancer {
+      position: absolute;
+      bottom: 0;
+      width: 46px;
+      height: 130px;
+      transform-origin: 50% 100%;
+      animation: dance 1.15s ease-in-out infinite alternate;
+    }
+
+    .dancer::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #24151d;
+    }
+
+    .dancer::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 21px;
+      width: 32px;
+      height: 74px;
+      clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+      background: linear-gradient(135deg, #be2c54 0 38%, #27131d 39% 100%);
+      box-shadow: -18px 18px 0 -14px #24151d, 18px 18px 0 -14px #24151d;
+    }
+
+    .dancer span {
+      position: absolute;
+      z-index: 2;
+      left: 4px;
+      top: 36px;
+      width: 38px;
+      height: 6px;
+      border-radius: 999px;
+      background: #24151d;
+      transform: rotate(-25deg);
+      transform-origin: 50% 50%;
+    }
+
+    .dancer:nth-child(1) { left: 5%; height: 118px; animation-delay: -.4s; }
+    .dancer:nth-child(2) { left: 23%; height: 145px; animation-delay: -.8s; }
+    .dancer:nth-child(3) { left: 43%; height: 132px; animation-delay: -.15s; }
+    .dancer:nth-child(4) { left: 61%; height: 150px; animation-delay: -.65s; }
+    .dancer:nth-child(5) { left: 82%; height: 112px; animation-delay: -.25s; }
+
+    .dancer:nth-child(even) { transform: scale(.92); }
+    .dancer:nth-child(even)::after { background: linear-gradient(135deg, #d3a84f 0 38%, #24151d 39% 100%); }
+    .dancer:nth-child(3) { transform: scale(1.12); }
+
+    @keyframes dance {
+      from { margin-bottom: 0; transform: rotate(-3deg) translateX(-3px); }
+      to { margin-bottom: 8px; transform: rotate(4deg) translateX(4px); }
     }
 
     #fireworks {
@@ -238,10 +310,27 @@
       display: flex;
       align-items: center;
       gap: 9px;
+      border: 0;
+      padding: 8px 10px;
+      background: transparent;
       color: rgba(255, 248, 232, .72);
       font-size: 9px;
       letter-spacing: .18em;
       text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .music-badge.is-playing { color: var(--gold); }
+
+    #musicPlayer {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -20px;
+      bottom: 0;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .bars {
