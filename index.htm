@@ -35,7 +35,7 @@
       isolation: isolate;
       background:
         linear-gradient(180deg, rgba(8, 5, 12, .12) 0%, rgba(8, 5, 12, .05) 42%, rgba(8, 5, 12, .78) 100%),
-        url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=88") center 58% / cover no-repeat,
+        url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=88") center 58% / cover no-repeat,
         radial-gradient(circle at 50% 75%, #4d1a30 0, #17101c 42%, #09070d 100%);
     }
 
@@ -49,10 +49,20 @@
         radial-gradient(circle at 50% 100%, rgba(224, 181, 94, .22), transparent 38%);
     }
 
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      height: 52%;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5, 4, 8, .46), rgba(5, 4, 8, .12));
+    }
+
     .velvet {
       position: absolute;
       inset: 0 0 auto;
-      height: 38%;
+      height: 52%;
       z-index: 0;
       pointer-events: none;
       background: linear-gradient(180deg, rgba(7, 4, 9, .74), transparent);
@@ -385,6 +395,13 @@
   <main class="scene">
     <canvas id="fireworks" aria-hidden="true"></canvas>
     <div class="velvet"></div>
+    <div class="dance-floor" aria-hidden="true">
+      <div class="dancer"><span></span></div>
+      <div class="dancer"><span></span></div>
+      <div class="dancer"><span></span></div>
+      <div class="dancer"><span></span></div>
+      <div class="dancer"><span></span></div>
+    </div>
 
     <header class="topbar">
       <div class="brand">
@@ -414,10 +431,11 @@
       <button class="cta" type="button">Prenota il tavolo</button>
     </div>
 
-    <div class="music-badge" aria-label="Musica dal vivo">
+    <button class="music-badge" type="button" aria-label="Avvia o interrompi Jennifer Lopez - On The Floor" aria-pressed="false">
       <span class="bars"><i></i><i></i><i></i><i></i></span>
-      <span>Dance floor</span>
-    </div>
+      <span>Musica · Off</span>
+    </button>
+    <iframe id="musicPlayer" title="Musica di sottofondo" allow="autoplay" allowfullscreen></iframe>
   </main>
 
   <script>
@@ -429,7 +447,7 @@
     let width = 0;
     let height = 0;
 
-    const colors = ["#efc56d", "#ffffff", "#ff4f81", "#62d9ff", "#b58cff", "#ff9f43", "#65e6a5"];
+    const colors = ["#fffdf4", "#ffffff", "#ece8d8"];
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -443,61 +461,92 @@
     function launch() {
       if (document.hidden) return;
       const x = width * (.12 + Math.random() * .76);
-      const y = height * (.18 + Math.random() * .42);
-      const color = colors[Math.floor(Math.random() * colors.length)];
+      const targetY = height * (.12 + Math.random() * .38);
+      const color = "#fffdf4";
       rockets.push({
         x,
-        y,
-        targetY: y,
+        y: height + 8,
+        startY: height + 8,
+        targetY,
+        progress: 0,
+        life: 54 + Math.random() * 24,
         color,
-        type: Math.floor(Math.random() * 4),
-        life: 16 + Math.random() * 12
+        type: 0
       });
-      setTimeout(launch, 430 + Math.random() * 1050);
+      setTimeout(launch, 520 + Math.random() * 1250);
     }
 
     function explode(rocket) {
-      const count = 48 + Math.floor(Math.random() * 48);
+      const count = 135 + Math.floor(Math.random() * 75);
       for (let i = 0; i < count; i++) {
-        let angle = (Math.PI * 2 * i) / count + Math.random() * .08;
-        let speed = 1.4 + Math.random() * 4.2;
-
-        if (rocket.type === 1) speed = 2.1 + Math.abs(Math.sin(i * .9)) * 2.7;
-        if (rocket.type === 2) angle += Math.floor(i / 8) * .16;
-        if (rocket.type === 3) speed = 2.4 + (i % 12) * .12;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - .5) * .13;
+        const speed = 2.1 + Math.pow(Math.random(), .55) * 3.9;
 
         particles.push({
           x: rocket.x,
           y: rocket.y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          gravity: .045 + Math.random() * .025,
-          drag: .985,
-          life: 58 + Math.random() * 38,
-          maxLife: 96,
-          color: rocket.type === 1
-            ? (Math.random() > .5 ? rocket.color : "#fff2ca")
-            : colors[Math.floor(Math.random() * colors.length)],
-          size: 1.2 + Math.random() * 1.8
+          gravity: .018 + Math.random() * .012,
+          drag: .989 + Math.random() * .005,
+          life: 82 + Math.random() * 50,
+          maxLife: 132,
+          color: Math.random() > .15 ? "#fffdf4" : "#dcd9c9",
+          size: .58 + Math.random() * .72,
+          twinkle: Math.random() > .72
+        });
+      }
+
+      for (let i = 0; i < 18; i++) {
+        particles.push({
+          x: rocket.x,
+          y: rocket.y,
+          vx: (Math.random() - .5) * 3,
+          vy: Math.random() * 2.8,
+          gravity: .09,
+          drag: .97,
+          life: 28 + Math.random() * 32,
+          maxLife: 60,
+          color: "#fff8df",
+          size: .8 + Math.random() * 1.2,
+          twinkle: false
         });
       }
     }
 
     function animate() {
-      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, .14)";
+      ctx.fillRect(0, 0, width, height);
       ctx.globalCompositeOperation = "lighter";
 
       for (let i = rockets.length - 1; i >= 0; i--) {
         const rocket = rockets[i];
-        rocket.life--;
-        if (rocket.life <= 0) {
+        rocket.progress++;
+        const t = Math.min(1, rocket.progress / rocket.life);
+        const eased = 1 - Math.pow(1 - t, 3);
+        rocket.y = rocket.startY + (rocket.targetY - rocket.startY) * eased;
+        rocket.x += (Math.random() - .5) * .18;
+
+        if (t >= 1) {
           explode(rocket);
           rockets.splice(i, 1);
         } else {
+          ctx.globalAlpha = 1;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = rocket.color;
           ctx.beginPath();
           ctx.fillStyle = rocket.color;
-          ctx.arc(rocket.x, rocket.y, 1.4, 0, Math.PI * 2);
+          ctx.arc(rocket.x, rocket.y, 1.8, 0, Math.PI * 2);
           ctx.fill();
+          ctx.shadowBlur = 0;
+
+          ctx.globalAlpha = .42;
+          ctx.beginPath();
+          ctx.strokeStyle = rocket.color;
+          ctx.moveTo(rocket.x, rocket.y + 2);
+          ctx.lineTo(rocket.x - (rocket.x - width * .5) * .02, rocket.y + 26);
+          ctx.stroke();
         }
       }
 
@@ -514,18 +563,23 @@
           continue;
         }
 
-        const alpha = Math.min(1, p.life / 28);
+        let alpha = Math.min(1, p.life / 30);
+        if (p.twinkle) alpha *= .55 + .45 * Math.abs(Math.sin(p.life * .55));
         ctx.globalAlpha = alpha;
+        ctx.shadowBlur = p.size * 3.5;
+        ctx.shadowColor = p.color;
         ctx.beginPath();
         ctx.fillStyle = p.color;
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
 
         ctx.globalAlpha = alpha * .28;
         ctx.beginPath();
         ctx.strokeStyle = p.color;
+        ctx.lineWidth = .45;
         ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x - p.vx * 3.2, p.y - p.vy * 3.2);
+        ctx.lineTo(p.x - p.vx * 6.4, p.y - p.vy * 6.4);
         ctx.stroke();
       }
 
@@ -542,6 +596,21 @@
       const button = event.currentTarget;
       button.textContent = "Richiesta inviata";
       button.style.background = "#fff4ce";
+    });
+
+    const musicButton = document.querySelector(".music-badge");
+    const musicPlayer = document.getElementById("musicPlayer");
+    let musicPlaying = false;
+
+    musicButton.addEventListener("click", () => {
+      musicPlaying = !musicPlaying;
+      musicPlayer.src = musicPlaying
+        ? "https://www.youtube-nocookie.com/embed/t4H_Zoh7G5A?autoplay=1&loop=1&playlist=t4H_Zoh7G5A"
+        : "about:blank";
+      musicButton.classList.toggle("is-playing", musicPlaying);
+      musicButton.setAttribute("aria-pressed", String(musicPlaying));
+      musicButton.querySelector("span:last-child").textContent =
+        musicPlaying ? "Musica · On" : "Musica · Off";
     });
   </script>
 </body>
